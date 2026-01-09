@@ -1,0 +1,36 @@
+{% extends 'loginapp/base.html' %} 
+{% block title %}Create Task{% endblock %} 
+{% block content %}
+<div class="container">
+  <h2>Create Task</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <label>Title</label>
+    <input type="text" name="title" required />
+
+    <label>Description</label>
+    <textarea name="discription" rows="4" required></textarea>
+
+    <div class="checkbox">
+      <label>
+        <input type="checkbox" name="completed" />
+        Mark as Completed
+      </label>
+    </div>
+
+    <label>Due Date</label>
+    <input type="datetime-local" name="due_date" required />
+
+    <label>Category</label>
+    <select name="category">
+      {% for category in categories %}
+      <option value="{{ category.id }}">{{ category.name }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Create Task</button>
+  </form>
+</div>
+{% endblock %}

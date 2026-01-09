@@ -1,0 +1,10 @@
+{
+  "emmet.triggerExpansionOnTab": true,
+  "emmet.includeLanguages": {
+    "django-html": "html",
+    "jinja-html": "html",
+    "razor": "html",
+    "plaintext": "html"
+  },
+  "editor.quickSuggestions": { "comments": false, "strings": true, "other": true }
+}

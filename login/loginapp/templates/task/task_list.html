@@ -1,0 +1,51 @@
+{% extends 'loginapp/base.html' %} 
+{% block title %}Task List{% endblock %} 
+{% block content %}
+<div class="container">
+  <h2>My Tasks</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th>Created By</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for task in task_list %}
+      <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.discription}}</td>
+
+        {% comment %}
+        <td>
+          {% if task.completed %}
+          <span class="completed">Completed</span>
+          {% else %}
+          <span class="pending">Pending</span>
+          {% endif %}
+        </td>
+        {% endcomment %}
+
+        <td>{{ task.due_date|date:"d M Y, h:i A" }}</td>
+        <td>{{ task.user.username }}</td>
+
+        {% comment %}
+        <td>
+          <a href="#" class="btn btn-edit">Edit</a>
+          <a href="#" class="btn btn-delete">Delete</a>
+        </td>
+        {% endcomment %}
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6">No tasks found</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+</head>
+<body>
+    <h1>Here is the Task Edit Form</h1>
+
+    <form action="" method = 'post'>
+        {% csrf_token %}
+        <label for="task">New Task:</label>
+        <input type="text" id ='task' name ='task' value ="{{task.title}}" required>
+
+        <label for="task">Task Details:</label>
+        <input type="text" id ='task' name ='task_details' value ="{{task.description}}" required>
+
+        <button type= 'submit'>Add Task</button>
+    </form>
+</body>
+</html>
